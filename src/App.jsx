@@ -30,11 +30,21 @@ export default function App() {
     setLang((prev) => (prev === 'en' ? 'fa' : 'en'));
   };
 
-  const handleDownloadPdf = () => {
-    const pdfUrl = './Seyyed_Nima_Rounaghi_Resume.pdf';
+  const handleDownloadPdf = (edition = 'fa') => {
+    let pdfUrl = './Seyyed_Nima_Rounaghi_Resume_FA.pdf';
+    let filename = 'Seyyed_Nima_Rounaghi_Resume_FA.pdf';
+
+    if (edition === 'en') {
+      pdfUrl = './Seyyed_Nima_Rounaghi_Resume_EN.pdf';
+      filename = 'Seyyed_Nima_Rounaghi_Resume_EN.pdf';
+    } else if (edition === 'dual') {
+      pdfUrl = './Seyyed_Nima_Rounaghi_Resume.pdf';
+      filename = 'Seyyed_Nima_Rounaghi_Resume.pdf';
+    }
+
     const link = document.createElement('a');
     link.href = pdfUrl;
-    link.download = 'Seyyed_Nima_Rounaghi_Resume.pdf';
+    link.download = filename;
     link.target = '_blank';
     document.body.appendChild(link);
     link.click();
@@ -59,10 +69,9 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-[#0A0A0C] text-[#E4E4E7] flex flex-col ${lang === 'fa' ? 'font-farsi' : 'font-sans'}`}>
-      {/* Interactive Web Portfolio (Hidden on Print) */}
+    <div className={`min-h-screen bg-[#09090B] text-[#F2EFE9] flex flex-col ${lang === 'fa' ? 'font-farsi' : 'font-sans'}`}>
+      {/* Interactive Web Portfolio */}
       <div className="no-print flex-1 flex flex-col">
-        {/* Navigation Bar */}
         <Navbar
           lang={lang}
           onToggleLang={handleToggleLang}
@@ -76,7 +85,6 @@ export default function App() {
         <main className="flex-1">
           {viewMode === 'portfolio' ? (
             <>
-              {/* Hero Section */}
               <HeroSection
                 lang={lang}
                 heroData={currentContent.hero}
@@ -85,25 +93,21 @@ export default function App() {
                 onDownloadPdf={handleDownloadPdf}
               />
 
-              {/* What I Take Off Your Plate (Services) */}
               <ServicesSection
                 lang={lang}
                 servicesData={currentContent.services}
               />
 
-              {/* 19 Production Case Studies */}
               <ProjectsSection
                 lang={lang}
                 projectsData={currentContent.projects}
               />
 
-              {/* Engineering Toolkit & Stack */}
               <StackSection
                 lang={lang}
                 stackData={currentContent.stack}
               />
 
-              {/* Curriculum Vitae / Resume Section */}
               <ResumeView
                 lang={lang}
                 resumeData={currentContent.resume}
@@ -112,15 +116,13 @@ export default function App() {
                 onDownloadPdf={handleDownloadPdf}
               />
 
-              {/* Contact & Inquiries */}
               <ContactSection
                 lang={lang}
                 contactData={currentContent.contact}
               />
             </>
           ) : (
-            /* Dedicated Executive Resume Mode */
-            <div className="pt-6">
+            <div className="pt-4">
               <ResumeView
                 lang={lang}
                 resumeData={currentContent.resume}
@@ -136,7 +138,6 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer */}
         <Footer
           lang={lang}
           footerData={currentContent.footer}
@@ -144,7 +145,7 @@ export default function App() {
         />
       </div>
 
-      {/* Standalone Printable Document (Visible on @media print) */}
+      {/* Standalone Printable Document */}
       <div className="print-only hidden">
         <PrintResumeDocument />
       </div>

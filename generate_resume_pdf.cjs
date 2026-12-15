@@ -4,9 +4,6 @@ const path = require('path');
 const puppeteer = require('puppeteer-core');
 
 const DIST_DIR = path.join(__dirname, 'dist');
-const OUTPUT_PDF_PUBLIC = path.join(__dirname, 'public', 'Seyyed_Nima_Rounaghi_Resume.pdf');
-const OUTPUT_PDF_ROOT = path.join(__dirname, 'Seyyed_Nima_Rounaghi_Resume.pdf');
-const OUTPUT_PDF_DIST = path.join(__dirname, 'dist', 'Seyyed_Nima_Rounaghi_Resume.pdf');
 const PORT = 4175;
 
 const MIME_TYPES = {
@@ -20,7 +17,6 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-// Simple static file server
 const server = http.createServer((req, res) => {
   let reqPath = req.url.split('?')[0];
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
@@ -37,10 +33,76 @@ const server = http.createServer((req, res) => {
   }
 });
 
+async function renderEdition(page, mode, filename) {
+  await page.evaluate((m) => {
+    const printContainer = document.querySelector('.print-only');
+    if (printContainer) {
+      printContainer.classList.remove('hidden');
+      printContainer.style.display = 'block';
+    }
+    const noPrintEl = document.querySelector('.no-print');
+    if (noPrintEl) {
+      noPrintEl.style.display = 'none';
+    }
+    const enEl = document.getElementById('resume-en-pages');
+    const faEl = document.getElementById('resume-fa-pages');
+
+    if (enEl && faEl) {
+      const enPages = enEl.querySelectorAll('.resume-page');
+      const faPages = faEl.querySelectorAll('.resume-page');
+
+      if (m === 'fa') {
+        enEl.style.display = 'none';
+        faEl.style.display = 'block';
+        if (faPages[0]) faPages[0].classList.add('page-break');
+        if (faPages[1]) faPages[1].classList.remove('page-break');
+      } else if (m === 'en') {
+        enEl.style.display = 'block';
+        faEl.style.display = 'none';
+        if (enPages[0]) enPages[0].classList.add('page-break');
+        if (enPages[1]) enPages[1].classList.remove('page-break');
+      } else {
+        enEl.style.display = 'block';
+        faEl.style.display = 'block';
+        if (enPages[0]) enPages[0].classList.add('page-break');
+        if (enPages[1]) enPages[1].classList.add('page-break');
+        if (faPages[0]) faPages[0].classList.add('page-break');
+        if (faPages[1]) faPages[1].classList.remove('page-break');
+      }
+    }
+
+    document.body.style.backgroundColor = '#FFFFFF';
+    document.body.style.color = '#111827';
+  }, mode);
+
+  await new Promise(r => setTimeout(r, 400));
+
+  const pdfBuffer = await page.pdf({
+    format: 'A4',
+    printBackground: true,
+    preferCSSPageSize: true,
+    margin: {
+      top: '8mm',
+      right: '8mm',
+      bottom: '8mm',
+      left: '8mm'
+    }
+  });
+
+  const outRoot = path.join(__dirname, filename);
+  const outPublic = path.join(__dirname, 'public', filename);
+  const outDist = path.join(__dirname, 'dist', filename);
+
+  fs.writeFileSync(outPublic, pdfBuffer);
+  fs.writeFileSync(outRoot, pdfBuffer);
+  fs.writeFileSync(outDist, pdfBuffer);
+
+  console.log(`Generated ${filename} (${(pdfBuffer.length / 1024).toFixed(1)} KB)`);
+}
+
 async function run() {
   server.listen(PORT, async () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-
+    console.log(`PDF generator server running at http://localhost:${PORT}`);
     const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
     const browser = await puppeteer.launch({
       executablePath: chromePath,
@@ -52,46 +114,16 @@ async function run() {
     await page.setViewport({ width: 1200, height: 1600, deviceScaleFactor: 2 });
 
     try {
-      console.log('Navigating to local portfolio server...');
       await page.goto(`http://localhost:${PORT}`, { waitUntil: 'networkidle0' });
       await new Promise(r => setTimeout(r, 2000));
 
-      // Make the printable container visible for printing
-      await page.evaluate(() => {
-        const printEl = document.getElementById('printable-resume');
-        const printContainer = document.querySelector('.print-only');
-        if (printContainer) {
-          printContainer.classList.remove('hidden');
-          printContainer.style.display = 'block';
-        }
-        const noPrintEl = document.querySelector('.no-print');
-        if (noPrintEl) {
-          noPrintEl.style.display = 'none';
-        }
-        document.body.style.backgroundColor = '#FFFFFF';
-        document.body.style.color = '#111827';
-      });
-
-      console.log('Generating high-resolution A4 PDF Resume (English + Persian)...');
-      const pdfBuffer = await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        preferCSSPageSize: true,
-        margin: {
-          top: '10mm',
-          right: '10mm',
-          bottom: '10mm',
-          left: '10mm'
-        }
-      });
-
-      fs.writeFileSync(OUTPUT_PDF_PUBLIC, pdfBuffer);
-      fs.writeFileSync(OUTPUT_PDF_ROOT, pdfBuffer);
-      fs.writeFileSync(OUTPUT_PDF_DIST, pdfBuffer);
-
-      console.log(`PDF Resume successfully generated at:\n1. ${OUTPUT_PDF_ROOT}\n2. ${OUTPUT_PDF_PUBLIC}\n3. ${OUTPUT_PDF_DIST}`);
+      // Generate all 3 PDFs cleanly
+      await renderEdition(page, 'fa', 'Seyyed_Nima_Rounaghi_Resume_FA.pdf');
+      await renderEdition(page, 'en', 'Seyyed_Nima_Rounaghi_Resume_EN.pdf');
+      await renderEdition(page, 'dual', 'Seyyed_Nima_Rounaghi_Resume.pdf');
     } catch (err) {
       console.error('PDF generation error:', err);
+      process.exitCode = 1;
     } finally {
       await browser.close();
       server.close();

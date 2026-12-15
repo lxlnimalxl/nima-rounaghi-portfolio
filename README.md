@@ -1,100 +1,70 @@
-# Seyyed Nima Rounaghi — Flagship Portfolio & Executive Resume
+# Seyyed Nima Rounaghi — Portfolio, Desktop Systems & Executive CV
 
-A bespoke, production-grade international digital portfolio and executive resume engineered with **React 19**, **Vite**, and **Tailwind CSS v4**. Features a dual-mode layout (Interactive Portfolio & Executive CV), full bilingual support (**English & Persian**) with dynamic RTL/LTR font rendering, and an automated vector-rendered **A4 PDF Resume Generator**.
+Bespoke international portfolio and engineering dossier built with **React 19**, **Vite**, and **Tailwind CSS v4**. Designed with a custom Swiss-architectural obsidian & warm-alabaster layout supporting dual modes (Portfolio & Executive CV), instant **English / Persian (RTL)** language switching, an interactive **System Architecture Modal**, and standalone vector-rendered **A4 PDF Resumes** in Persian, English, and Bilingual editions.
 
-**Live Web Portfolio**: [https://lxlnimalxl.github.io/nima-rounaghi-portfolio/](https://lxlnimalxl.github.io/nima-rounaghi-portfolio/)  
-**Download Unified Two-Language PDF**: [Seyyed_Nima_Rounaghi_Resume.pdf](./Seyyed_Nima_Rounaghi_Resume.pdf)  
-**GitHub Repository**: [https://github.com/lxlnimalxl/nima-rounaghi-portfolio](https://github.com/lxlnimalxl/nima-rounaghi-portfolio)
+- **Live Portfolio**: [https://lxlnimalxl.github.io/nima-rounaghi-portfolio/](https://lxlnimalxl.github.io/nima-rounaghi-portfolio/)
+- **Persian PDF Resume (نسخه فارسی ۲ صفحه)**: [Seyyed_Nima_Rounaghi_Resume_FA.pdf](./Seyyed_Nima_Rounaghi_Resume_FA.pdf)
+- **English PDF Resume (2 Pages)**: [Seyyed_Nima_Rounaghi_Resume_EN.pdf](./Seyyed_Nima_Rounaghi_Resume_EN.pdf)
+- **Unified Bilingual PDF Resume (4 Pages)**: [Seyyed_Nima_Rounaghi_Resume.pdf](./Seyyed_Nima_Rounaghi_Resume.pdf)
 
 ---
 
 ## Visual Showcase
 
-| 01. Executive Hero Overview (EN) | 02. Core Capabilities & Services |
+| 01. Architectural Hero Overview (EN) | 02. Capabilities Matrix |
 | :---: | :---: |
 | ![Hero Section](./screenshots/01-executive-hero-overview-en.png) | ![Capabilities](./screenshots/02-core-capabilities-and-services.png) |
-| **03. Flagship Case Studies Gallery** | **04. Executive CV & Work Experience** |
+| **03. Shipped Systems & Case Studies** | **04. Executive CV & Experience** |
 | ![Case Studies](./screenshots/03-flagship-case-studies-gallery.png) | ![Executive CV](./screenshots/04-executive-cv-resume-en.png) |
-| **05. Bilingual Persian Experience (فارسی)** | **Unified 4-Page PDF Resume** |
-| ![Bilingual Persian](./screenshots/05-bilingual-persian-experience-fa.png) | Complete English (pp. 1-2) + Persian (pp. 3-4) Vector Print |
+| **05. Bilingual Persian Layout (RTL)** | **06. Mobile Responsive Verification (390px)** |
+| ![Bilingual Persian](./screenshots/05-bilingual-persian-experience-fa.png) | ![Mobile 390px](./screenshots/06-mobile-persian-390px.png) |
 
 ---
 
-## Architectural Pillars
+## Live Commercial Platforms, Desktop Software & Ventures
 
-### 1. Unified Value Proposition & Positioning
-- **The Problem**: Managing multiple fragmented freelancers (designer, backend developer, security auditor) causes miscommunications, broken contracts, deadline slippage, and design-to-code drift.
-- **The Solution**: A unified design-engineering model handling creative user experience (Figma systems) and full-stack software development (React 19, Python, Django 5 REST Framework, Linux, and OWASP security) under a single technical partner.
+| Platform / System | Role & Domain | Core Architecture & Engineering | Live URL / Source |
+| :--- | :--- | :--- | :--- |
+| **FarsiBebin (Web + Win32)** | Creator & Architect — Real-Time Screen Translator | Native Win32 PyQt6 client, `mss` capture, RapidOCR ONNX, click-through overlay (`WDA_EXCLUDEFROMCAPTURE`), composite HWID lock, Django 5 DRF, PostgreSQL 16, Redis 7, React portal, Zibal billing | [farsibebin.ir](https://farsibebin.ir/) |
+| **Megabyte System** | Co-Founder & Lead Systems Engineer | Decoupled Next.js 16 + React 19 + Django 5 DRF across 5 departments (Engineering, Academy, License Store, BTCPay Crypto, Tech Magazine) + IoT | [megabytesystem.com](https://megabytesystem.com/) |
+| **Boghcheh (بقچه)** | Co-Founder & CTO — Handicrafts Social Commerce | Multi-vendor artisan storefronts, storytelling reels, Docker, Playwright E2E QA, Shaparak bank gateways | [boghcheh.com](https://boghcheh.com/) |
+| **Nooshab Sanat TV** | Lead Developer — Industrial Video Academy | React + Vite + Django 5, encrypted HLS (`.m3u8`) streaming, dynamic Canvas mobile-number watermark, 12-digit atomic hardware license activation | [tv.nooshabsanat.com](https://tv.nooshabsanat.com/) |
+| **JanaGem** | WordPress & Automation Engineer — Gemstone Store | WordPress / WooCommerce storefront, Python `wp_client` REST sync, technical SEO auditor, Torob duplicate reconciliation & Bale store | [janagem.ir](https://janagem.ir/) |
+| **Harir Academic Center** | Full-Stack Architect — 4-Panel Portal | Django 5.2, DRF, SimpleJWT, server-side `fa-AF / ps-AF / en-US` i18n, 4 role panels, 8-stage conditional workflow | [GitHub](https://github.com/lxlnimalxl) |
+| **Dr. Najafi Clinic System** | Bot & TMA Engineer — Telemedicine & EHR | Aiogram 3.x Telegram Bot, React 19 Telegram Mini App, EHR history, Recharts analytics, Cloudflare Tunnel, Excel export | [GitHub](https://github.com/lxlnimalxl) |
+| **BotForge SaaS** | Backend Architect — No-Code Bot Builder | Python 3.12, FastAPI, SQLAlchemy 2 Async, Aiogram 3, Redis ARQ, Fernet AES token encryption, Argon2id | [GitHub](https://github.com/lxlnimalxl) |
+| **Megabyte Lead Intelligence** | System Architect — 12-Stage B2B CRM | Lead discovery, 0-100 scoring across 11 engineering services, human-in-the-loop EN/FA outreach studio | [GitHub](https://github.com/lxlnimalxl) |
+| **Kanoon Ketab** | Full-Stack Engineer — Organization Portal | Laravel 13, PHP 8.3, Livewire 3, Tailwind CSS v4, Filament 3 Persian Admin, OTP & Telegram/Bale bots (227 PHPUnit tests) | [GitHub](https://github.com/lxlnimalxl) |
+| **Easy Ride** | Full-Stack Engineer — Campus Mobility & Logistics | React 19, TypeScript, FastAPI, Leaflet GIS mapping, carpool pricing & parcel delivery | [GitHub](https://github.com/lxlnimalxl) |
 
-### 2. Core Service Capabilities
-1. **Custom Platform & Web App Development**: Scalable SPAs and SaaS platforms with component modularity.
-2. **UI/UX, Logo & Brand Identity Design**: Figma design systems, interactive prototypes, and 100% code fidelity.
-3. **Custom Bot Development & Automation**: Scrapers, Telegram/Discord automation, and ETL pipelines.
-4. **WordPress Site Creation & Optimization**: Headless architectures, sub-second WooCommerce speeds, and database tuning.
-5. **Security Auditing & Penetration Testing**: OWASP Top 10 defenses, CSRF/XSS protection, and Linux server hardening.
-6. **Hardware Prototyping (Embedded Systems)**: Microcontroller automation (Arduino, ESP32) with telemetry dashboards.
+---
 
-### 3. Nineteen Flagship Production Case Studies & Commercial Ventures
-All nineteen platforms feature live links, interactive demos, or Figma design systems:
+## Featured Full-Stack & Visual Case Studies
 
-| Platform / Venture | Specialization | Architecture & Stack | Live Demo / Link | Source / Spec |
+| Project | Domain | Stack | Live Demo | Repository |
 | :--- | :--- | :--- | :--- | :--- |
-| **Boghcheh (بقچه)** | Cultural Handicrafts Marketplace | Co-Founder, Multi-Vendor Architecture, Payment Gateway, Shipping Engine | [boghcheh.com](https://boghcheh.com/) | [boghcheh.com](https://boghcheh.com/) |
-| **Megabyte System** | Enterprise IT Infrastructure & IoT | Co-Founder, Arduino/ESP32 Telemetry, Linux LPIC-1 Hardening | [megabytesystem.com](https://megabytesystem.com/) | [megabytesystem.com](https://megabytesystem.com/) |
-| **SHOP.CO** | Apparel & Luxury E-Commerce | React 19, Django 5 REST, 3-Angle PDP, Filters, Cart | [Live Demo](https://lxlnimalxl.github.io/shopco-ecommerce-platform/) | [GitHub](https://github.com/lxlnimalxl/shopco-ecommerce-platform) |
-| **CinePass** | Cinema Ticket Booking Engine | React 19, Django 5 REST, Curved SVG Seating, QR Pass | [Live Demo](https://lxlnimalxl.github.io/cinepass-cinema-ticket-booking/) | [GitHub](https://github.com/lxlnimalxl/cinepass-cinema-ticket-booking) |
-| **Vakil** | International Legal Counsel | React 19, Django 5 REST, Court Fee Algorithm | [Live Demo](https://lxlnimalxl.github.io/vakil-legal-platform/) | [GitHub](https://github.com/lxlnimalxl/vakil-legal-platform) |
-| **Ashyaneh** | Accommodation & Hotel Booking | React 19, Django 5 REST, Dual Desktop/Mobile Sim | [Live Demo](https://lxlnimalxl.github.io/ashyaneh-hotel-booking-platform/) | [GitHub](https://github.com/lxlnimalxl/ashyaneh-hotel-booking-platform) |
-| **SocioSphere** | Full-Scale Social Platform | React 19, Django 5 REST, Tri-Screen Canvas, Post Feed | [Live Demo](https://lxlnimalxl.github.io/sociosphere-social-platform/) | [GitHub](https://github.com/lxlnimalxl/sociosphere-social-platform) |
-| **Gem-Cutting Tools** | Specialist Gemological Machinery | Specialized E-Commerce, Lapidary Tool Catalog, WooCommerce, UI/UX | [Figma Spec](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-68) | [Figma Node](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-68) |
-| **Toy Store Mobile App** | Educational Children Play & Toys | Mobile E-Commerce UI/UX, Age Category Filtration, Safe Checkout | [Figma Spec](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-58) | [Figma Node](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-58) |
-| **Cyber.Game** | Gaming & Entertainment Landing | React 19, Tailwind v4, Web Audio API, Confetti | [Live Demo](https://lxlnimalxl.github.io/cyber-game-landing/) | [GitHub](https://github.com/lxlnimalxl/cyber-game-landing) |
-| **Tactical Strike** | Sci-Fi Warfare Platform | React 19, Tailwind v4, Operative Dossiers, Audio | [Live Demo](https://lxlnimalxl.github.io/futuristic-tactical-landing/) | [GitHub](https://github.com/lxlnimalxl/futuristic-tactical-landing) |
-| **Deluxe Strategy** | Interactive Ludo Board Game | React 19, SVG Board Engine, Turn State Machine | [Live Demo](https://lxlnimalxl.github.io/deluxe-strategy-board-game/) | [GitHub](https://github.com/lxlnimalxl/deluxe-strategy-board-game) |
-| **Nevo Hypercar** | Automotive Showcase | React 19, 3D Canvas Rig, Spec Customizer | [Live Demo](https://lxlnimalxl.github.io/nevo-futuristic-car-website/) | [GitHub](https://github.com/lxlnimalxl/nevo-futuristic-car-website) |
-| **Planto Botanical** | Curated Plant E-Commerce | React 19, Tailwind v4, Slideover Cart, Search | [Live Demo](https://lxlnimalxl.github.io/planto-interactive-botanical-website/) | [GitHub](https://github.com/lxlnimalxl/planto-interactive-botanical-website) |
-| **FinWise** | Wealth & Budget Manager | React 19, Multi-Account Ledgers, Analytics Charts | [Live Demo](https://lxlnimalxl.github.io/finwise-mobile-banking-app/) | [GitHub](https://github.com/lxlnimalxl/finwise-mobile-banking-app) |
-| **NovaBank** | Digital Mobile Banking | React 19, Card Stack Carousel, Quick Transfer | [Live Demo](https://lxlnimalxl.github.io/novabank-mobile-banking-app/) | [GitHub](https://github.com/lxlnimalxl/novabank-mobile-banking-app) |
-| **Nexcent Agency** | Corporate B2B Platform | React 19, Tailwind v4, Metric Counters | [Live Demo](https://lxlnimalxl.github.io/nexcent-agency-landing-page/) | [GitHub](https://github.com/lxlnimalxl/nexcent-agency-landing-page) |
-| **Corporate Identity & Cards** | Executive Stationery & Branding | Luxury Business Cards, Typography Guidelines, Vector Logomarks | [Figma Spec](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-79) | [Figma Node](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-79) |
-| **Cybersecurity Posters** | Dev Conferences & Security Media | Visual Design Series, Git Meetups, Hack The Gibson Posters | [Figma Spec](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-96) | [Figma Node](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-96) |
+| **SHOP.CO** | Apparel & Luxury E-Commerce | React 19, Django 5 REST, 3-Angle PDP, Cart | [Live Demo](https://lxlnimalxl.github.io/shopco-ecommerce-platform/) | [GitHub](https://github.com/lxlnimalxl/shopco-ecommerce-platform) |
+| **CinePass** | Cinema Ticket Booking | React 19, Django 5 REST, Curved SVG Seats, QR | [Live Demo](https://lxlnimalxl.github.io/cinepass-cinema-ticket-booking/) | [GitHub](https://github.com/lxlnimalxl/cinepass-cinema-ticket-booking) |
+| **Vakil** | LegalTech Platform | React 19, Django 5 REST, Court Tariff Engine | [Live Demo](https://lxlnimalxl.github.io/vakil-legal-platform/) | [GitHub](https://github.com/lxlnimalxl/vakil-legal-platform) |
+| **Ashyaneh** | Hotel & Apartment Booking | React 19, Django 5 REST, Dual Desktop/Mobile Sim | [Live Demo](https://lxlnimalxl.github.io/ashyaneh-hotel-booking-platform/) | [GitHub](https://github.com/lxlnimalxl/ashyaneh-hotel-booking-platform) |
+| **SocioSphere** | Social Platform | React 19, Django 5 REST, Tri-Screen Canvas | [Live Demo](https://lxlnimalxl.github.io/sociosphere-social-platform/) | [GitHub](https://github.com/lxlnimalxl/sociosphere-social-platform) |
+| **Cyber.Game** | Interactive Gaming Landing | React 19, Web Audio API, Tailwind v4 | [Live Demo](https://lxlnimalxl.github.io/cyber-game-landing/) | [GitHub](https://github.com/lxlnimalxl/cyber-game-landing) |
+| **Tactical Strike** | Sci-Fi Warfare Portal | React 19, Tailwind v4, Operative Dossiers | [Live Demo](https://lxlnimalxl.github.io/futuristic-tactical-landing/) | [GitHub](https://github.com/lxlnimalxl/futuristic-tactical-landing) |
+| **Deluxe Strategy** | SVG Ludo Board Game | React 19, Pure SVG Engine, Turn Machine | [Live Demo](https://lxlnimalxl.github.io/deluxe-strategy-board-game/) | [GitHub](https://github.com/lxlnimalxl/deluxe-strategy-board-game) |
+| **Nevo Hypercar** | Automotive Showcase | React 19, Spec Customizer | [Live Demo](https://lxlnimalxl.github.io/nevo-futuristic-car-website/) | [GitHub](https://github.com/lxlnimalxl/nevo-futuristic-car-website) |
+| **Planto Botanical** | Curated Plant Store | React 19, Slideover Cart, Search | [Live Demo](https://lxlnimalxl.github.io/planto-interactive-botanical-website/) | [GitHub](https://github.com/lxlnimalxl/planto-interactive-botanical-website) |
+| **FinWise & NovaBank** | FinTech Mobile Apps | React 19, Ledgers, Card Carousel | [FinWise](https://lxlnimalxl.github.io/finwise-mobile-banking-app/) / [NovaBank](https://lxlnimalxl.github.io/novabank-mobile-banking-app/) | [GitHub](https://github.com/lxlnimalxl) |
+| **Nexcent Agency** | Corporate B2B SaaS | React 19, Metric Counters | [Live Demo](https://lxlnimalxl.github.io/nexcent-agency-landing-page/) | [GitHub](https://github.com/lxlnimalxl/nexcent-agency-landing-page) |
+| **Brand & Design Systems** | Stationery, Posters & UI/UX | Figma, Photoshop, Corporate Print Systems | [Figma Spec](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-1) | [Figma](https://www.figma.com/design/XAKmDNlfHCWm0sScko2FxT/Resume-En?node-id=0-1) |
 
 ---
 
-## Two-Language Unified PDF Resume
-
-The project generates a single, print-ready document (`Seyyed_Nima_Rounaghi_Resume.pdf`) designed to meet international hiring standards:
-- **Pages 1 & 2 (English)**: Executive Profile, Core Capabilities, Technical Toolkit, Professional Experience & Ventures (Boghcheh & Megabyte System), Academic Education, and Production Portfolios.
-- **Pages 3 & 4 (Persian)**: رزومه رسمی فارسی با فونت استاندارد وزیرمتن، سوابق هم‌بنیان‌گذاری بقچه و مگابایت سیستم، چیدمان دو ستونه راست‌به‌چپ، سوابق تحصیلی، گواهینامه‌های بین‌المللی و جدول پروژه‌ها.
-
-To regenerate the PDF at any time:
-```bash
-npm run generate-pdf
-```
-
----
-
-## Local Setup & Development
+## Generating PDFs Locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/lxlnimalxl/nima-rounaghi-portfolio.git
-cd nima-rounaghi-portfolio
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
 npm run build
-
-# Generate high-resolution PDF resume
 npm run generate-pdf
 ```
 
----
-
-## License
-MIT License. Crafted by [Seyyed Nima Rounaghi](https://github.com/lxlnimalxl).
+Outputs `Seyyed_Nima_Rounaghi_Resume_FA.pdf`, `Seyyed_Nima_Rounaghi_Resume_EN.pdf`, and `Seyyed_Nima_Rounaghi_Resume.pdf`.

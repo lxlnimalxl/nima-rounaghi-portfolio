@@ -41,8 +41,6 @@ const server = http.createServer((req, res) => {
 
 async function run() {
   server.listen(PORT, async () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-
     const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
     const browser = await puppeteer.launch({
       executablePath: chromePath,
@@ -54,65 +52,76 @@ async function run() {
     await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1.5 });
 
     try {
-      // 1. Hero Overview (English)
-      console.log('Capturing 01-executive-hero-overview-en.png...');
       await page.goto(`http://localhost:${PORT}`, { waitUntil: 'networkidle0' });
+      await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
       await new Promise(r => setTimeout(r, 1000));
+
+      const desktopOverflowEN = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      console.log('Desktop EN overflow check:', desktopOverflowEN);
+
       await page.screenshot({
         path: path.join(SCREENSHOTS_DIR, '01-executive-hero-overview-en.png'),
         clip: { x: 0, y: 0, width: 1440, height: 900 }
       });
 
-      // 2. Capabilities Section
-      console.log('Capturing 02-core-capabilities-and-services.png...');
-      await page.evaluate(() => {
-        const el = document.getElementById('services');
-        if (el) el.scrollIntoView();
-      });
-      await new Promise(r => setTimeout(r, 800));
+      await page.evaluate(() => document.getElementById('services')?.scrollIntoView({ behavior: 'instant' }));
+      await new Promise(r => setTimeout(r, 400));
       await page.screenshot({
         path: path.join(SCREENSHOTS_DIR, '02-core-capabilities-and-services.png'),
         clip: { x: 0, y: 0, width: 1440, height: 900 }
       });
 
-      // 3. Flagship Case Studies Gallery
-      console.log('Capturing 03-flagship-case-studies-gallery.png...');
-      await page.evaluate(() => {
-        const el = document.getElementById('projects');
-        if (el) el.scrollIntoView();
-      });
-      await new Promise(r => setTimeout(r, 800));
+      await page.evaluate(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' }));
+      await new Promise(r => setTimeout(r, 400));
       await page.screenshot({
         path: path.join(SCREENSHOTS_DIR, '03-flagship-case-studies-gallery.png'),
         clip: { x: 0, y: 0, width: 1440, height: 900 }
       });
 
-      // 4. Executive CV / Resume View
-      console.log('Capturing 04-executive-cv-resume-en.png...');
-      await page.evaluate(() => {
-        const el = document.getElementById('resume');
-        if (el) el.scrollIntoView();
-      });
-      await new Promise(r => setTimeout(r, 800));
+      await page.evaluate(() => document.getElementById('resume')?.scrollIntoView({ behavior: 'instant' }));
+      await new Promise(r => setTimeout(r, 400));
       await page.screenshot({
         path: path.join(SCREENSHOTS_DIR, '04-executive-cv-resume-en.png'),
         clip: { x: 0, y: 0, width: 1440, height: 900 }
       });
 
-      // 5. Bilingual Persian View
-      console.log('Capturing 05-bilingual-persian-experience-fa.png...');
+      // Switch to Persian (FA) & verify RTL
       await page.evaluate(() => {
         const langBtn = Array.from(document.querySelectorAll('header button')).find(b => b.textContent.includes('فارسی'));
         if (langBtn) langBtn.click();
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       });
-      await new Promise(r => setTimeout(r, 800));
+      await new Promise(r => setTimeout(r, 700));
+      const desktopOverflowFA = await page.evaluate(() => ({
+        dir: document.documentElement.dir,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      console.log('Desktop FA overflow check:', desktopOverflowFA);
+
       await page.screenshot({
         path: path.join(SCREENSHOTS_DIR, '05-bilingual-persian-experience-fa.png'),
         clip: { x: 0, y: 0, width: 1440, height: 900 }
       });
 
-      console.log('All portfolio screenshots successfully captured!');
+      // Mobile Responsive Check (390x844 in FA and EN)
+      await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+      await new Promise(r => setTimeout(r, 600));
+      const mobileOverflowFA = await page.evaluate(() => ({
+        dir: document.documentElement.dir,
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      console.log('Mobile FA overflow check:', mobileOverflowFA);
+      await page.screenshot({
+        path: path.join(SCREENSHOTS_DIR, '06-mobile-persian-390px.png'),
+        clip: { x: 0, y: 0, width: 390, height: 844 }
+      });
+
+      console.log('All verification screenshots captured!');
     } catch (err) {
       console.error('Screenshot capture error:', err);
     } finally {

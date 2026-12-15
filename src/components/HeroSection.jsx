@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, Download, ShieldCheck, Code, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowDown, Download, ArrowUpRight, ShieldCheck, Layers } from 'lucide-react';
 import nimaProfileImg from '../assets/nima-profile.png';
 
 export default function HeroSection({
@@ -9,123 +9,137 @@ export default function HeroSection({
   onExploreProjects,
   onDownloadPdf
 }) {
-  const isRtl = lang === 'fa';
+  const liveVentures = [
+    { label: 'farsibebin.ir', href: 'https://farsibebin.ir/' },
+    { label: 'megabytesystem.com', href: 'https://megabytesystem.com/' },
+    { label: 'boghcheh.com', href: 'https://boghcheh.com/' },
+    { label: 'tv.nooshabsanat.com', href: 'https://tv.nooshabsanat.com/' },
+    { label: 'janagem.ir', href: 'https://janagem.ir/' }
+  ];
 
   return (
-    <section id="hero" className="relative pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden border-b border-white/8 scroll-mt-24">
-      {/* Background Subtle Gradient Grids */}
-      <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+    <section id="hero" className="relative pt-8 pb-14 md:pt-14 md:pb-20 border-b border-white/10 bg-arch-grid scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Top Architectural Metadata Bar */}
+        <div className={`flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/10 text-[11px] ${lang === 'fa' ? 'font-medium' : 'font-mono'} text-zinc-400`}>
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 bg-[#D48A3A] inline-block" />
+            <span className="text-[#F2EFE9] font-semibold">{heroData.greeting}</span>
+            <span className="hidden sm:inline text-zinc-600">/</span>
+            <span className="hidden sm:inline font-mono text-zinc-400" dir="ltr">{heroData.indexTag}</span>
+          </div>
+          <div className="text-zinc-400">
+            <span>{metaData.status}</span>
+          </div>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Main Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* Main Hero Copy & Actions */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left rtl:lg:text-right">
-            
-            {/* Availability Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#121216] border border-white/10 text-xs font-medium text-zinc-300 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{metaData.status}</span>
-            </div>
-
-            {/* Name & Headline */}
-            <div className="space-y-3">
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-zinc-400">
-                {heroData.greeting}
+          {/* Editorial Copy & CTAs */}
+          <div className="lg:col-span-7 space-y-6 text-start">
+            <div className="space-y-4">
+              <p className="text-xs sm:text-sm font-semibold text-[#D48A3A]">
+                {metaData.role} &mdash; {metaData.subrole}
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-5xl font-black text-white tracking-tight leading-[1.14]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#F2EFE9] tracking-[-0.025em] leading-[1.16]">
                 {heroData.headline}
               </h1>
-              <p className="text-sm sm:text-base font-semibold text-zinc-400">
-                {metaData.role} &mdash; <span className="text-zinc-200">{metaData.specialty}</span>
-              </p>
-              <p className="text-xs sm:text-sm font-medium text-zinc-400">
-                {metaData.subrole}
-              </p>
             </div>
 
-            {/* Core Value Proposition Statement */}
-            <div className="bg-[#121216]/80 border border-white/10 rounded-3xl p-6 sm:p-7 text-left rtl:text-right relative overflow-hidden backdrop-blur-sm shadow-xl">
-              <div className="absolute top-0 left-0 rtl:left-auto rtl:right-0 w-1.5 h-full bg-white/40" />
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
+            {/* Structured Value Statement Box */}
+            <div className="bg-[#0F0F12] border border-white/10 rounded-xl p-5 sm:p-6">
+              <p className="text-xs sm:text-sm md:text-[15px] text-zinc-300 leading-[1.8]">
                 {heroData.subheadline}
               </p>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start rtl:lg:justify-start gap-3 sm:gap-4 pt-1">
+            {/* Primary Actions & Direct 3-Edition PDF Exports */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
+                type="button"
                 onClick={onExploreProjects}
-                className="px-8 py-3.5 rounded-xl bg-white text-black font-extrabold text-xs sm:text-sm hover:bg-zinc-200 active:scale-98 transition-all flex items-center gap-2 shadow-lg cursor-pointer"
+                className="px-6 py-3.5 rounded-lg bg-[#F2EFE9] text-[#09090B] font-extrabold text-xs sm:text-sm hover:bg-white transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>{heroData.ctaPrimary}</span>
-                <ArrowDown size={16} />
+                <ArrowDown size={15} />
               </button>
 
               <button
-                onClick={onDownloadPdf}
-                className="px-7 py-3.5 rounded-xl bg-[#121216] border border-white/15 text-white font-bold text-xs sm:text-sm hover:bg-white/10 active:scale-98 transition-all flex items-center gap-2 cursor-pointer shadow-md"
+                type="button"
+                onClick={() => onDownloadPdf('fa')}
+                className="px-5 py-3.5 rounded-lg bg-[#D48A3A] text-[#09090B] font-extrabold text-xs sm:text-sm hover:bg-[#e19b4d] transition-colors flex items-center gap-2 cursor-pointer"
               >
-                <Download size={16} />
-                <span>{heroData.ctaSecondary}</span>
+                <Download size={15} />
+                <span>{lang === 'fa' ? 'دانلود PDF رزومه فارسی' : 'Persian PDF Resume'}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => onDownloadPdf('en')}
+                className="px-4 py-3.5 rounded-lg bg-[#141418] border border-white/15 text-[#F2EFE9] font-bold text-xs sm:text-sm hover:border-white/35 transition-colors flex items-center gap-2 cursor-pointer"
+              >
+                <Download size={15} />
+                <span>{lang === 'fa' ? 'PDF انگلیسی' : 'English PDF'}</span>
+              </button>
+            </div>
+
+            {/* Live Production Domains Strip */}
+            <div className="pt-2 space-y-2.5">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
+                {lang === 'fa' ? 'پلتفرم‌ها و دامنه‌های فعال آنلاین' : 'Live Production Domains'}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {liveVentures.map((v) => (
+                  <a
+                    key={v.label}
+                    href={v.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#111114] border border-white/10 hover:border-[#D48A3A]/60 text-xs font-mono text-zinc-300 hover:text-[#F2EFE9] transition-colors"
+                  >
+                    <span>{v.label}</span>
+                    <ArrowUpRight size={12} className="text-[#D48A3A]" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Visual Showcase: User Portrait Photo Frame */}
-          <div className="lg:col-span-5 flex justify-center order-first lg:order-last">
-            <div className="relative w-full max-w-sm sm:max-w-md">
-              
-              {/* Atmospheric Ambient Glow Behind Photo */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-blue-600/20 via-indigo-500/15 to-emerald-500/10 rounded-[36px] blur-2xl opacity-75" />
-              
-              {/* Styled Showcase Card */}
-              <div className="relative rounded-[32px] bg-gradient-to-b from-[#181820] to-[#0E0E12] border border-white/15 p-4 sm:p-6 shadow-2xl overflow-hidden group">
-                
-                {/* Subtle Decorative Grid Pattern */}
-                <div className="absolute inset-0 bg-[radial-gradient(#ffffff_0.75px,transparent_0.75px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
-                
-                {/* Cutout Portrait Image with Vignette & Shadow */}
-                <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-gradient-to-t from-[#0A0A0C] via-transparent to-transparent flex items-end justify-center">
-                  <img
-                    src={nimaProfileImg}
-                    alt="Seyyed Nima Rounaghi"
-                    className="w-full h-full object-contain object-bottom drop-shadow-[0_15px_30px_rgba(0,0,0,0.9)] transform transition-transform duration-700 group-hover:scale-[1.02]"
-                    loading="eager"
-                  />
-                  
-                  {/* Bottom Vignette Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-transparent to-transparent opacity-60 pointer-events-none" />
+          {/* Right Column: Studio Portrait Frame */}
+          <div className="lg:col-span-5 order-first lg:order-last">
+            <div className="bg-[#0F0F12] border border-white/12 rounded-xl overflow-hidden shadow-2xl max-w-md mx-auto lg:max-w-none">
+              {/* Top Frame Strip */}
+              <div className="px-4 py-2.5 bg-[#141418] border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>ID // NIMA-ROUNAGHI</span>
+                <span className="text-[#D48A3A]">LPIC-1 / B.SC. COMP.ENG</span>
+              </div>
 
-                  {/* Overlaid Identity Badge */}
-                  <div className="absolute bottom-3 inset-x-3 bg-[#121216]/90 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-xl flex items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-black text-sm text-white tracking-tight">
-                        {lang === 'fa' ? 'سید نیما رونقی' : 'Seyyed Nima Rounaghi'}
-                      </h3>
-                      <p className="text-[11px] text-zinc-400 font-medium mt-0.5">
-                        {lang === 'fa' ? 'هم‌بنیان‌گذار و مهندس ارشد نرم‌افزار' : 'Co-Founder & Full-Stack Engineer'}
-                      </p>
-                    </div>
-                    <div className="flex-shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>{lang === 'fa' ? 'آنلاین' : 'Available'}</span>
-                    </div>
-                  </div>
+              {/* Studio Portrait Plate */}
+              <div className="relative aspect-[4/4.6] sm:aspect-[4/4.4] bg-[#0B0B0E] flex items-end justify-center overflow-hidden">
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(212,138,58,0.06)_0%,rgba(9,9,11,0.92)_100%)] pointer-events-none" />
+                <img
+                  src={nimaProfileImg}
+                  alt="Seyyed Nima Rounaghi"
+                  className="relative z-10 w-[88%] h-[96%] object-contain object-bottom drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Bottom Telemetry Ledger */}
+              <div className="p-4 bg-[#111114] border-t border-white/10 grid grid-cols-2 gap-3 text-xs">
+                <div className="flex items-center gap-2 text-zinc-300">
+                  <ShieldCheck size={15} className="text-[#D48A3A] flex-shrink-0" />
+                  <span className="truncate font-medium">
+                    {lang === 'fa' ? 'امنیت OWASP & لینوکس' : 'OWASP & Linux Sec'}
+                  </span>
                 </div>
-
-                {/* Floating Micro-Badges */}
-                <div className="mt-3 flex items-center justify-between gap-2 text-[10px] font-semibold text-zinc-300">
-                  <div className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/8 flex items-center gap-1.5">
-                    <ShieldCheck size={13} className="text-emerald-400" />
-                    <span>OWASP & Security</span>
-                  </div>
-                  <div className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/8 flex items-center gap-1.5">
-                    <Code size={13} className="text-blue-400" />
-                    <span>React 19 & Django 5</span>
-                  </div>
+                <div className="flex items-center gap-2 text-zinc-300">
+                  <Layers size={15} className="text-[#D48A3A] flex-shrink-0" />
+                  <span className="truncate font-medium">
+                    {lang === 'fa' ? 'وب + دسکتاپ + فیگما' : 'Web + Win32 + Figma'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -133,22 +147,20 @@ export default function HeroSection({
 
         </div>
 
-        {/* Key Metrics / Pillars */}
-        <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-white/8 mt-12 sm:mt-16">
+        {/* Hairline 4-Column Metric Ledger */}
+        <div className="mt-12 sm:mt-14 border border-white/10 rounded-xl bg-[#0F0F12] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-x-reverse lg:divide-x-reverse rtl:lg:divide-x-reverse border-collapse overflow-hidden">
           {heroData.stats.map((st, i) => (
-            <div
-              key={i}
-              className="p-5 rounded-2xl bg-[#121216]/60 border border-white/6 text-center hover:border-white/15 transition-colors shadow-sm"
-            >
-              <span className="block text-2xl sm:text-3xl font-black text-white font-mono tracking-tight">
+            <div key={i} className="p-5 sm:p-6 border-white/10 flex flex-col justify-between">
+              <span className="text-2xl sm:text-3xl font-black text-[#F2EFE9] font-mono tracking-tight">
                 {st.value}
               </span>
-              <span className="block text-xs text-zinc-400 font-medium mt-1">
+              <span className="text-xs text-zinc-400 font-medium mt-1.5">
                 {st.label}
               </span>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

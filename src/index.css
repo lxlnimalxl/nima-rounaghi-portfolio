@@ -2,26 +2,38 @@
 
 @layer base {
   :root {
-    --bg-primary: #0A0A0C;
-    --bg-surface: #121216;
-    --bg-card: #18181E;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(255, 255, 255, 0.16);
-    --text-primary: #FFFFFF;
+    --bg-primary: #09090B;
+    --bg-surface: #0F0F12;
+    --bg-card: #141418;
+    --border-subtle: rgba(242, 239, 233, 0.09);
+    --border-strong: rgba(242, 239, 233, 0.20);
+    --text-primary: #F2EFE9;
     --text-secondary: #A1A1AA;
-    --text-muted: #71717A;
-    --accent: #3B82F6;
+    --accent-copper: #D48A3A;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #0A0A0C;
-    color: #E4E4E7;
-    font-family: 'Plus Jakarta Sans', 'Inter', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #09090B;
+    color: #F2EFE9;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .font-serif-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
   /* Direction specific font optimizations */
+  [dir="rtl"] body,
   [dir="rtl"] {
     font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, sans-serif;
   }
@@ -32,22 +44,30 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0A0C;
+    background: #09090B;
   }
   ::-webkit-scrollbar-thumb {
     background: #27272A;
-    border-radius: 9999px;
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
+    background: #D48A3A;
   }
+}
+
+/* Architectural fine grid pattern (subtle, non-SaaS cliché) */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 233, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Print specific styles for resume PDF export */
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 8mm;
   }
   body {
     background: #FFFFFF !important;
